@@ -21,7 +21,7 @@
 <br>
 
 ```sh
-npx omp-maestro
+npx omp-maestro@latest
 ```
 
 <br>
@@ -55,14 +55,14 @@ npx omp-maestro
 **You need** [omp](https://github.com/can1357/oh-my-pi), Node.js (for `npx`) or Bun (for `bunx`), and `git`.
 
 ```sh
-npx omp-maestro              # 🎼 mix — Claude leads, GPT codes  (default)
-npx omp-maestro anthropic    # 🟠 Claude only
-npx omp-maestro openai       # 🟢 ChatGPT / Codex only
+npx omp-maestro@latest              # 🎼 mix — Claude leads, GPT codes  (default)
+npx omp-maestro@latest anthropic    # 🟠 Claude only
+npx omp-maestro@latest openai       # 🟢 ChatGPT / Codex only
 
-bunx omp-maestro mix         # same thing, with bun
+bunx omp-maestro@latest mix         # same thing, with Bun
 ```
 
-The installer first checks what you already have. Missing **omp** or **git**? It offers to install them for you — omp through the same tool you launched it with (`bunx` → `bun install -g`, `npx` → `npm install -g`, or omp's official installer when Bun isn't there), git through your system's package manager (winget, Homebrew, apt, dnf, pacman, …). Nothing is installed without a yes. Then it asks one question, which skill libraries you want, and runs unattended:
+Choose **First installation** to set up Maestro from scratch. If **omp** or **git** is missing, the installer offers to install it. Then pick the skill libraries you want and it applies your chosen ensemble:
 
 ```text
 🎼 Maestro 0.3.0: checking your setup
@@ -95,8 +95,11 @@ Then, inside omp:
 2. **Give the router a key** — `export TYPESAFE_API_KEY=…` or add `TYPESAFE_API_KEY=…` to `~/.omp/agent/.env`.
 3. **Play.** The status line shows 🧭 `jev: ON` when the router is live.
 
-> [!TIP]
-> Re-running the installer is safe. It updates everything and re-applies the ensemble you name — handy on a new machine.
+### Update an existing installation
+
+Run `npx omp-maestro@latest` (or `bunx omp-maestro@latest`) and choose **Update**. Maestro shows available plugin upgrades, updates to individual installed skills, and new skills added to its catalog since your installed release.
+
+Nothing is selected by default. Use the arrow keys and Space to select the changes you want, then press Enter to apply them. Previously skipped skills and your model configuration are left alone. To change the ensemble too, pass its name on the command line and select its separate entry.
 
 <br>
 
@@ -271,7 +274,7 @@ Only the model roles and fallback chains that an ensemble defines. Your other ro
 <details>
 <summary><b>Can I run it in CI or a script?</b></summary>
 <br>
-Yes. Without an interactive terminal the checklist is skipped and every skill library is installed.
+Yes. Without an interactive terminal, Maestro runs **First installation** and selects every skill library. Selective updates require an interactive terminal.
 </details>
 
 <details>
