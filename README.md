@@ -11,11 +11,11 @@
 </p>
 
 <p align="center">
-  <b>The omp setup I use every day — curated public plugins &amp; skills, my own Jev Router,<br>and three model ensembles you can switch with a single command.</b>
+  <b>The omp setup I use every day — curated public plugins &amp; skills, my own Jev Router,<br>and four model ensembles you can switch with a single command.</b>
 </p>
 
 <p align="center">
-  <a href="#-quick-start">Quick start</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#-three-ensembles">Ensembles</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#-jev-router">Jev Router</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#%EF%B8%8F-commands">Commands</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#-faq">FAQ</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#-credits">Credits</a>
+  <a href="#-quick-start">Quick start</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#update-an-existing-installation">Update</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#-model-ensembles">Ensembles</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#-jev-router">Jev Router</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#%EF%B8%8F-commands">Commands</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#-faq">FAQ</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#-credits">Credits</a>
 </p>
 
 <br>
@@ -34,16 +34,16 @@ npx omp-maestro@latest
 <table>
   <tr>
     <td width="33%" valign="top">
-      <h3>🎼 One command</h3>
-      Plugins, skills, model roles and fallback chains — installed and wired up by a single <code>npx</code>. Pick the skill libraries you want from an arrow-key checklist.
+      <h3>🎼 Install or update</h3>
+      Install plugins, skills and model roles in one command. On an existing setup, preview updates and apply only the changes you select.
     </td>
     <td width="33%" valign="top">
-      <h3>🎻 Three ensembles</h3>
-      Claude only, ChatGPT only, or a <b>mix</b> where a thinker model leads and a coder model writes the code. Switch any time with <code>/maestro</code>.
+      <h3>🎻 Four ensembles</h3>
+      Choose Claude, ChatGPT / Codex, the default Claude + GPT mix, or a high-effort Claude Fable setup. Switch with <code>/maestro</code>.
     </td>
     <td width="33%" valign="top">
       <h3>🧭 Jev Router</h3>
-      Every prompt and every subagent is judged by <a href="https://typesafe.ai">TypeSafe Jev</a> and sent to the smallest model that can do it well. Fails open, never down.
+      <a href="https://typesafe.ai">TypeSafe Jev</a> routes eligible prompts and subagent tasks to model roles. If Jev is unavailable, omp uses its normal model selection.
     </td>
   </tr>
 </table>
@@ -52,74 +52,39 @@ npx omp-maestro@latest
 
 ## 🚀 Quick start
 
-**You need** [omp](https://github.com/can1357/oh-my-pi), Node.js (for `npx`) or Bun (for `bunx`), and `git`.
+Run with **Node.js 18+** (`npx`) or **Bun** (`bunx`). [omp](https://github.com/can1357/oh-my-pi) is required for plugins; `git` is required for skills. **First installation** offers to install either if missing.
 
 ```sh
 npx omp-maestro@latest              # 🎼 mix — Claude leads, GPT codes  (default)
 npx omp-maestro@latest anthropic    # 🟠 Claude only
 npx omp-maestro@latest openai       # 🟢 ChatGPT / Codex only
+npx omp-maestro@latest claude-fable # Claude Fable 5.2 — high token usage
 
 bunx omp-maestro@latest mix         # same thing, with Bun
 ```
 
-Choose **First installation** to set up Maestro from scratch. If **omp** or **git** is missing, the installer offers to install it. Then pick the skill libraries you want and it applies your chosen ensemble:
+Choose **First installation**. All skill libraries start selected. Use ↑/↓ to move, Space to toggle a library, and Enter to apply. Maestro installs the plugins and selected libraries, then applies your chosen ensemble.
 
-```text
-🎼 Maestro 0.3.0: checking your setup
-
-  ✔ omp is installed (omp/18.12.6)
-  ✔ git (2.52.0)
-  ✔ npx (11.19.0)
-
-🎼 Skill libraries (installed into ~/.agents/skills)
-   ↑/↓ move · space select/deselect · enter confirm
-
-❯ ◉ coderabbitai/skills (2) — CodeRabbit code review and auto-fixing of PR review comments
-  ◉ vercel-labs/skills (1) — find-skills: search and install more skills when you need a new capability
-  ◯ expo/skills (25) — Expo / React Native apps: routing, native UI, modules, EAS builds, updates and store releases
-  ◉ heygen-com/hyperframes (9) — HyperFrames: make videos, slideshows and motion graphics from HTML, plus Figma import
-  ◯ sanity-io/agent-toolkit (10) — Sanity CMS: schema/GROQ best practices and migrating content into Sanity
-  ◉ emilkowalski/skills (18) — Emil Kowalski's design engineering: UI polish, web/Expo animation, Apple-style design, Swift
-  ◉ mattpocock/skills (4) — Matt Pocock's engineering skills: bug diagnosis, codebase design, domain modeling, architecture
-  ◉ Graphify-Labs/graphify (1) — Graphify: turn a codebase into a queryable knowledge graph of files, symbols and relationships
-  ◯ cloudflare/skills (22) — Cloudflare: Workers, Durable Objects, Wrangler, Agents SDK, Sandbox, frameworks on Cloudflare
-  ◉ nextlevelbuilder/ui-ux-pro-max-skill (1) — UI/UX Pro Max: searchable local library of UI styles, palettes, font pairings
-  ◉ kalil0321/reverse-api-engineer (1) — Reverse API Engineer: turn a website's network traffic into a typed API client
-  ◯ appariciojunior/video-editor-skills (12) — AI first-pass video editing in DaVinci Resolve Studio (CC BY-NC)
-  ◯ guillaumemeyer/watermarks-remover (2) — Watermarks remover: strip AI provenance marks and metadata, clean invisible Unicode
-```
-
-Then, inside omp:
-
-1. **Log in** to the providers your ensemble uses — `/login` → Anthropic and/or OpenAI Codex (ChatGPT plan).
-2. **Give the router a key** — `export TYPESAFE_API_KEY=…` or add `TYPESAFE_API_KEY=…` to `~/.omp/agent/.env`.
-3. **Play.** The status line shows 🧭 `jev: ON` when the router is live.
+1. **Optional:** Before starting omp, set `TYPESAFE_API_KEY` in your environment or in `~/.omp/agent/.env` to enable Jev routing.
+2. **Start omp and log in** with `/login` to the [providers your ensemble uses](#-faq). The status line shows 🧭 `jev: ON` when routing is enabled and a key is set.
 
 ### Update an existing installation
 
-Run `npx omp-maestro@latest` (or `bunx omp-maestro@latest`) and choose **Update**. Maestro shows available plugin upgrades, updates to individual installed skills, and new skills added to its catalog since your installed release.
+**Maestro 1.1.0** adds selective updates. In an interactive terminal, run `npx omp-maestro@latest` (or `bunx omp-maestro@latest`) and choose **Update**. Maestro must already be installed as an omp npm plugin.
 
-Nothing is selected by default. Use the arrow keys and Space to select the changes you want, then press Enter to apply them. Previously skipped skills and your model configuration are left alone. To change the ensemble too, pass its name on the command line and select its separate entry.
+- Review available Maestro and ponytail changes, individual updates to installed skills, and skills newly added since your installed Maestro release. Skills you skipped on first install aren't offered again just because they're missing.
+- Nothing is selected by default. Use ↑/↓ and Space to choose changes, then Enter to apply. Pressing Enter without selecting anything leaves your setup unchanged. Restart omp after updating either plugin.
+- Model roles and fallbacks stay as they are. To change them too, pass an ensemble name (for example, `npx omp-maestro@latest openai`) and select **Apply the "openai" model setup** if it appears.
+
+Review new skill entries before upgrading the Maestro plugin. Once upgraded, its catalog becomes the comparison baseline, so unselected additions from that release won't appear again in **Update**. Maestro skips skill checks if `git` or the skills runner is missing.
 
 <br>
 
-## 🎻 Three ensembles
+## 🎻 Model ensembles
 
-<p align="center">
-  <img src="assets/ensembles.svg" width="100%" alt="anthropic: Claude Opus leads, Sonnet codes and designs, Haiku takes small parts. openai: GPT-6.2 Sol leads, codes and designs, GPT-6 Luna takes small parts. mix (default): Claude Opus leads, GPT-6.2 Sol codes, Claude Sonnet designs, GPT-6 Luna takes small parts.">
-</p>
+Use `/maestro` to see your current ensemble or `/maestro <name>` to switch. If the new lead model is available, the live session switches to it immediately.
 
-Switch inside omp at any time — the live session moves to the new lead model immediately:
-
-```text
-/maestro              show the active ensemble and the choices
-/maestro mix          Claude leads, GPT codes, Sonnet designs
-/maestro anthropic    all Claude
-/maestro openai       all ChatGPT / Codex
-/maestro claude fable Claude Fable 5.2 leads and plans at max, codes at xhigh — HIGH TOKEN USAGE!
-```
-
-Only the roles an ensemble defines are rewritten; any other roles you've set stay untouched. Every role also gets a **fallback chain** — single-provider ensembles fall back within that provider, the mix falls back *across* providers, so hitting a usage limit on one plan doesn't stop the music.
+Maestro changes only the roles and fallback chains defined in the selected ensemble. The Claude and Codex roles in `anthropic` and `openai` fall back within their respective providers. `mix` includes cross-provider fallbacks.
 
 <details>
 <summary><b>Every role, every ensemble</b></summary>
@@ -129,12 +94,13 @@ Only the roles an ensemble defines are rewritten; any other roles you've set sta
 | --- | --- | --- | --- | --- |
 | `default` — main agent, the lead | Claude Opus 5.5 · medium | GPT-6.2 Sol · medium | **Claude Opus 5.5** · high | **Claude Fable 5.2** · max |
 | `plan`, `slow` | Claude Opus 5.5 · high | GPT-6.2 Sol · high | Claude Opus 5.5 · high | Claude Fable 5.2 · max |
-| `task` — default subagent, writes code | Claude Sonnet 5.5 | GPT-6.2 Sol | **GPT-6.2 Sol** | **Claude Fable 5.2** · xhigh |
-| `designer`, `vision` | Claude Sonnet 5.5 | GPT-6.2 Sol | Claude Sonnet 5.5 | Claude Sonnet 5.5 |
+| `task` — default subagent, writes code | Claude Sonnet 5.5 · medium | GPT-6.2 Sol · medium | **GPT-6.2 Sol** · medium | **Claude Fable 5.2** · xhigh |
+| `designer`, `vision` | Claude Sonnet 5.5 · medium | GPT-6.2 Sol · medium | Claude Sonnet 5.5 · medium | Claude Sonnet 5.5 · medium |
+| `advisor` | Claude Opus 5.5 · medium | GPT-6 Sol · medium | GPT-5.6 Sol · medium | Claude Opus 5.5 · medium |
 | `smol`, `tiny`, `memory`, `commit` | Claude Haiku 5.5 · low | GPT-6 Luna · low | GPT-6 Luna · low | Claude Haiku 5.5 · low |
 | `jev-mechanical` | Claude Haiku 5.5 · low | GPT-6 Luna · low | GPT-6 Luna · low | GPT-6.2 Sol · low |
 | `jev-bounded` | Claude Haiku 5.5 · medium | GPT-6 Luna · medium | GPT-6 Luna · medium | Claude Fable 5.2 · xhigh |
-| `jev-reasoning` | Claude Sonnet 5.5 | GPT-6.2 Sol | GPT-6.2 Sol | Claude Fable 5.2 · xhigh |
+| `jev-reasoning` | Claude Sonnet 5.5 · medium | GPT-6.2 Sol · medium | GPT-6.2 Sol · medium | Claude Fable 5.2 · xhigh |
 | `jev-architecture` | Claude Opus 5.5 · high | GPT-6.2 Sol · high | GPT-6.2 Sol · high | Claude Fable 5.2 · xhigh |
 | `judge` | TypeSafe Jev | TypeSafe Jev | TypeSafe Jev | TypeSafe Jev |
 | `web` | Exa → DuckDuckGo | Exa → DuckDuckGo | Exa → DuckDuckGo | Exa → DuckDuckGo |
@@ -189,8 +155,8 @@ flowchart LR
 
 | | |
 | --- | --- |
-| **Main turns** | Before each prompt runs, Jev judges it. Only when *every* conservative gate passes — economy tier with high confidence, low complexity, safe to downgrade, low blast radius — does the turn run on `@smol`. Afterwards the session returns to `@default`. A model you picked by hand is left alone. |
-| **Subagents** | Every proposed `task` is classified `mechanical`, `bounded`, `reasoning` or `architecture` and spawned on the matching `jev-*` role, with that role's fallback chain. Risky *changes* — auth, migrations, payments, concurrency — are floored to `architecture`. Work that depends on the parent's unfinished reasoning stays in the parent. |
+| **Main turns** | Jev judges eligible prompts in the interactive session. Only when *every* conservative gate passes — economy tier with high confidence, low complexity, safe to downgrade, low blast radius — does the turn run on `@smol`. Afterwards the session returns to `@default`. A manually selected model outside those two is left alone. |
+| **Subagents** | Jev classifies work sent through `task` as `mechanical`, `bounded`, `reasoning` or `architecture`, and routes it to the matching `jev-*` role. Risky *changes* — auth, migrations, payments, concurrency — are floored to `architecture`. Work that depends on the parent's unfinished reasoning stays in the parent. |
 | **Fails open** | No key, a 1.8 s timeout, or any Jev error means plain omp behaviour. You never get a weaker model because the router hiccuped. |
 
 <details>
@@ -219,7 +185,7 @@ All thresholds live in the `CONFIG` block at the top of [`extensions/jev-router.
 | Command | What it does |
 | --- | --- |
 | `/maestro` | Show the active ensemble and the choices |
-| `/maestro mix` · `anthropic` · `openai` · `claude fable` | Switch ensemble; the live session follows |
+| `/maestro mix` · `anthropic` · `openai` · `claude-fable` | Switch ensembles (`claude fable` also works) |
 | `/jev-route status` | Router counters and the last decision |
 | `/jev-route on` · `off` | Turn routing on or off for this session |
 | `/jev-route verbose` · `quiet` | Show or hide each routing decision |
@@ -256,7 +222,7 @@ Skills come straight from their authors' repositories, so you always get the cur
 <details>
 <summary><b>Do I need both a Claude and a ChatGPT subscription?</b></summary>
 <br>
-Only for <code>mix</code>. <code>anthropic</code> needs just Claude, <code>openai</code> needs just ChatGPT / Codex.
+<code>anthropic</code> uses Claude only, <code>openai</code> uses ChatGPT / Codex only, and <code>mix</code> uses both. <code>claude-fable</code> uses Claude for the lead and most roles, and Codex for Jev's <code>jev-mechanical</code> primary model. That role lists Claude Haiku as a fallback.
 </details>
 
 <details>
@@ -274,7 +240,7 @@ Only the model roles and fallback chains that an ensemble defines. Your other ro
 <details>
 <summary><b>Can I run it in CI or a script?</b></summary>
 <br>
-Yes. Without an interactive terminal, Maestro runs **First installation** and selects every skill library. Selective updates require an interactive terminal.
+Yes. With non-interactive input, Maestro runs **First installation** and selects all skill libraries if the skills runner and `git` are available. This also applies the requested ensemble (default: `mix`). **Update** requires an interactive terminal.
 </details>
 
 <details>
